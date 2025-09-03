@@ -55,37 +55,37 @@ public class BigTunnel extends BetterMineshaftPiece {
     public BigTunnel(CompoundTag compoundTag) {
         super(StructurePieceTypeModule.BIG_TUNNEL, compoundTag);
 
-        ListTag listTag1 = compoundTag.getList("SmallShaftLeftEntrances", 11);
-        ListTag listTag2 = compoundTag.getList("SmallShaftRightEntrances", 11);
-        ListTag listTag3 = compoundTag.getList("SideRoomEntrances", 11);
-        ListTag listTag4 = compoundTag.getList("BigSupports", 3);
-        ListTag listTag5 = compoundTag.getList("SmallSupports", 3);
-        ListTag listTag6 = compoundTag.getList("GravelDeposits", 11);
+        ListTag listTag1 = compoundTag.getListOrEmpty("SmallShaftLeftEntrances");
+        ListTag listTag2 = compoundTag.getListOrEmpty("SmallShaftRightEntrances");
+        ListTag listTag3 = compoundTag.getListOrEmpty("SideRoomEntrances");
+        ListTag listTag4 = compoundTag.getListOrEmpty("BigSupports");
+        ListTag listTag5 = compoundTag.getListOrEmpty("SmallSupports");
+        ListTag listTag6 = compoundTag.getListOrEmpty("GravelDeposits");
 
         for (int i = 0; i < listTag1.size(); ++i) {
-            this.smallShaftLeftEntrances.add(new BlockPos(listTag1.getIntArray(i)[0], listTag1.getIntArray(i)[1], listTag1.getIntArray(i)[2]));
+            this.smallShaftLeftEntrances.add(new BlockPos(listTag1.getIntArray(i).get()[0], listTag1.getIntArray(i).get()[1], listTag1.getIntArray(i).get()[2]));
         }
 
         for (int i = 0; i < listTag2.size(); ++i) {
-            this.smallShaftRightEntrances.add(new BlockPos(listTag2.getIntArray(i)[0], listTag2.getIntArray(i)[1], listTag2.getIntArray(i)[2]));
+            this.smallShaftRightEntrances.add(new BlockPos(listTag2.getIntArray(i).get()[0], listTag2.getIntArray(i).get()[1], listTag2.getIntArray(i).get()[2]));
         }
 
         for (int i = 0; i < listTag3.size(); ++i) {
-            this.sideRoomEntrances.add(new BoundingBox(listTag3.getIntArray(i)[0], listTag3.getIntArray(i)[1],
-                    listTag3.getIntArray(i)[2], listTag3.getIntArray(i)[3],
-                    listTag3.getIntArray(i)[4], listTag3.getIntArray(i)[5]));
+            this.sideRoomEntrances.add(new BoundingBox(listTag3.getIntArray(i).get()[0], listTag3.getIntArray(i).get()[1],
+                    listTag3.getIntArray(i).get()[2], listTag3.getIntArray(i).get()[3],
+                    listTag3.getIntArray(i).get()[4], listTag3.getIntArray(i).get()[5]));
         }
 
         for (int i = 0; i < listTag4.size(); ++i) {
-            this.bigSupports.add(listTag4.getInt(i));
+            this.bigSupports.add(listTag4.getIntOr(i, 0));
         }
 
         for (int i = 0; i < listTag5.size(); ++i) {
-            this.smallSupports.add(listTag5.getInt(i));
+            this.smallSupports.add(listTag5.getIntOr(i, 0));
         }
 
         for (int i = 0; i < listTag6.size(); ++i) {
-            this.gravelDeposits.add(new Pair<>(listTag6.getIntArray(i)[0], listTag6.getIntArray(i)[1]));
+            this.gravelDeposits.add(new Pair<>(listTag6.getIntArray(i).get()[0], listTag6.getIntArray(i).get()[1]));
         }
     }
 

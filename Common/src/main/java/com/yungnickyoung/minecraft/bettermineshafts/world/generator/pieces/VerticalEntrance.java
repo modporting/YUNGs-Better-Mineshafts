@@ -39,20 +39,20 @@ public class VerticalEntrance extends BetterMineshaftPiece {
 
     public VerticalEntrance(CompoundTag compoundTag) {
         super(StructurePieceTypeModule.VERTICAL_ENTRANCE, compoundTag);
-        int centerPosX = compoundTag.getIntArray("centerPos")[0];
-        int centerPosY = compoundTag.getIntArray("centerPos")[1];
-        int centerPosZ = compoundTag.getIntArray("centerPos")[2];
+        int centerPosX = compoundTag.getIntArray("centerPos").get()[0];
+        int centerPosY = compoundTag.getIntArray("centerPos").get()[1];
+        int centerPosZ = compoundTag.getIntArray("centerPos").get()[2];
         this.centerPos = new BlockPos(centerPosX, centerPosY, centerPosZ);
 
-        this.yAxisLen = compoundTag.getInt("yAxisLen");
+        this.yAxisLen = compoundTag.getIntOr("yAxisLen", 0);
         this.localYEnd = this.yAxisLen - 1;
-        this.tunnelLength = compoundTag.getInt("tunnelLen");
-        this.tunnelFloorAltitude = compoundTag.getInt("floorAltitude");
+        this.tunnelLength = compoundTag.getIntOr("tunnelLen", 0);
+        this.tunnelFloorAltitude = compoundTag.getIntOr("floorAltitude", 0);
 
-        int tunnelDirInt = compoundTag.getInt("tunnelDir");
+        int tunnelDirInt = compoundTag.getIntOr("tunnelDir", 0);
         this.tunnelDirection = tunnelDirInt == -1 ? null : Direction.from2DDataValue(tunnelDirInt);
 
-        this.hasTunnel = compoundTag.getBoolean("hasTunnel");
+        this.hasTunnel = compoundTag.getBooleanOr("hasTunnel", false);
     }
 
     public VerticalEntrance(int pieceChainLen, BlockPos.MutableBlockPos centerPos, Direction direction, BetterMineshaftConfiguration config, int maxBuildHeight) {

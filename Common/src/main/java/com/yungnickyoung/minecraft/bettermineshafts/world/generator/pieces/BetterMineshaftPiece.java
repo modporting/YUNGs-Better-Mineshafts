@@ -43,31 +43,31 @@ public abstract class BetterMineshaftPiece extends StructurePiece {
     public BetterMineshaftPiece(StructurePieceType structurePieceType, CompoundTag compoundTag) {
         super(structurePieceType, compoundTag);
         this.config = new BetterMineshaftConfiguration(
-                compoundTag.getFloat("replacementRate"),
-                BetterMineshaftConfiguration.LegVariant.byId(compoundTag.getInt("legVariantIndex")),
+                compoundTag.getFloatOr("replacementRate", 0f),
+                BetterMineshaftConfiguration.LegVariant.byId(compoundTag.getIntOr("legVariantIndex", 0)),
                 new BetterMineshaftConfiguration.MineshaftDecorationChances(
-                        compoundTag.getFloat("vineChance"),
-                        compoundTag.getFloat("snowChance"),
-                        compoundTag.getFloat("cactusChance"),
-                        compoundTag.getFloat("deadBushChance"),
-                        compoundTag.getFloat("mushroomChance"),
-                        compoundTag.getFloat("gravelPileChance"),
-                        compoundTag.getBoolean("lushDecorations"),
-                        compoundTag.getBoolean("dripstoneDecorations")),
+                        compoundTag.getFloatOr("vineChance", 0f),
+                        compoundTag.getFloatOr("snowChance", 0f),
+                        compoundTag.getFloatOr("cactusChance", 0f),
+                        compoundTag.getFloatOr("deadBushChance", 0f),
+                        compoundTag.getFloatOr("mushroomChance", 0f),
+                        compoundTag.getFloatOr("gravelPileChance", 0f),
+                        compoundTag.getBooleanOr("lushDecorations", false),
+                        compoundTag.getBooleanOr("dripstoneDecorations", false)),
                 new BetterMineshaftConfiguration.MineshaftBlockStates(
-                        Block.BLOCK_STATE_REGISTRY.byId(compoundTag.getInt("mainBlockId")),
-                        Block.BLOCK_STATE_REGISTRY.byId(compoundTag.getInt("supportBlockId")),
-                        Block.BLOCK_STATE_REGISTRY.byId(compoundTag.getInt("slabBlockId")),
-                        Block.BLOCK_STATE_REGISTRY.byId(compoundTag.getInt("gravelBlockId")),
-                        Block.BLOCK_STATE_REGISTRY.byId(compoundTag.getInt("stoneWallBlockId")),
-                        Block.BLOCK_STATE_REGISTRY.byId(compoundTag.getInt("stoneSlabBlockId")),
-                        Block.BLOCK_STATE_REGISTRY.byId(compoundTag.getInt("trapdoorBlockId")),
-                        Block.BLOCK_STATE_REGISTRY.byId(compoundTag.getInt("smallLegBlockId"))),
+                        Block.BLOCK_STATE_REGISTRY.byId(compoundTag.getIntOr("mainBlockId", 0)),
+                        Block.BLOCK_STATE_REGISTRY.byId(compoundTag.getIntOr("supportBlockId", 0)),
+                        Block.BLOCK_STATE_REGISTRY.byId(compoundTag.getIntOr("slabBlockId", 0)),
+                        Block.BLOCK_STATE_REGISTRY.byId(compoundTag.getIntOr("gravelBlockId", 0)),
+                        Block.BLOCK_STATE_REGISTRY.byId(compoundTag.getIntOr("stoneWallBlockId", 0)),
+                        Block.BLOCK_STATE_REGISTRY.byId(compoundTag.getIntOr("stoneSlabBlockId", 0)),
+                        Block.BLOCK_STATE_REGISTRY.byId(compoundTag.getIntOr("trapdoorBlockId", 0)),
+                        Block.BLOCK_STATE_REGISTRY.byId(compoundTag.getIntOr("smallLegBlockId", 0))),
                 new BetterMineshaftConfiguration.MineshaftBlockstateRandomizers(
-                        new BlockStateRandomizer(compoundTag.getCompound("mainSelector")),
-                        new BlockStateRandomizer(compoundTag.getCompound("floorSelector")),
-                        new BlockStateRandomizer(compoundTag.getCompound("brickSelector")),
-                        new BlockStateRandomizer(compoundTag.getCompound("legSelector"))));
+                        new BlockStateRandomizer(compoundTag.getCompoundOrEmpty("mainSelector")),
+                        new BlockStateRandomizer(compoundTag.getCompoundOrEmpty("floorSelector")),
+                        new BlockStateRandomizer(compoundTag.getCompoundOrEmpty("brickSelector")),
+                        new BlockStateRandomizer(compoundTag.getCompoundOrEmpty("legSelector"))));
     }
 
     @Override

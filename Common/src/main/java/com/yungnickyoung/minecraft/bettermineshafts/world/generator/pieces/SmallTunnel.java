@@ -47,9 +47,9 @@ public class SmallTunnel extends BetterMineshaftPiece {
 
     public SmallTunnel(CompoundTag compoundTag) {
         super(StructurePieceTypeModule.SMALL_TUNNEL, compoundTag);
-        ListTag listTag1 = compoundTag.getList("Supports", 3);
+        ListTag listTag1 = compoundTag.getListOrEmpty("Supports");
         for (int i = 0; i < listTag1.size(); ++i) {
-            this.supports.add(listTag1.getInt(i));
+            this.supports.add(listTag1.getIntOr(i, 0));
         }
     }
 
